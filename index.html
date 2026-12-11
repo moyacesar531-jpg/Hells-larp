@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HELL'S LARP INJECTOR // Crimson Control Center</title>
+  <meta name="description" content="Sitio oficial de HELL'S LARP INJECTOR. Dashboard Crimson, Novedades, Android APK, iPhone/iOS, HELL'S Music y Comunidad.">
+  <style>
+    :root {
+      --bg-void: #050203;
+      --bg-sidebar: #090305;
+      --bg-card: #12070b;
+      --bg-card-2: #1a0a10;
+      --border: rgba(255, 65, 95, 0.16);
+      --border-strong: rgba(255, 50, 85, 0.38);
+      --accent: #e11d48;
+      --accent-soft: rgba(225, 29, 72, 0.16);
+      --accent-bright: #ff3b5c;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ff2e4c;
+      --text: #fff5f6;
+      --muted: #c29fa7;
+      --dim: #7f5d66;
+      --sidebar-w: 240px;
+      --sidebar-mini-w: 74px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-void);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    body {
+      position: relative;
+      overflow-x: hidden;
+      background: var(--bg-void);
+    }
+
+    /* Fondo carmesí animado cambiando de tono */
+    .crimson-aura {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(225, 29, 72, 0.22), transparent 44%),
+        radial-gradient(circle at 82% 80%, rgba(136, 19, 55, 0.25), transparent 46%),
+        radial-gradient(circle at 52% 45%, rgba(255, 30, 66, 0.09), transparent 55%);
+      animation: crimsonToneShift 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes crimsonToneShift {
+      0%   { filter: hue-rotate(-6deg) brightness(0.92) saturate(1.1); opacity: 0.78; }
+      50%  { filter: hue-rotate(8deg) brightness(1.18) saturate(1.35); opacity: 1; }
+      100% { filter: hue-rotate(-14deg) brightness(0.85) saturate(1.25); opacity: 0.85; }
+    }
+
+    /* Ola visual carmesí */
+    .wave-sweep {
+      position: fixed;
+      top: -10%;
+      left: -45%;
+      width: 42%;
+      height: 120%;
+      pointer-events: none;
+      z-index: 1200;
+      opacity: 0;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 30, 66, 0.06) 30%,
+        rgba(255, 59, 92, 0.28) 50%,
+        rgba(255, 30, 66, 0.06) 70%,
+        transparent 100%
+      );
+      transform: skewX(-16deg) translateX(-100%);
+    }
+    .wave-sweep.active { animation: sweepWave 2.6s cubic-bezier(0.35, 0, 0.25, 1) forwards; }
+
+    @keyframes sweepWave {
+      0%   { opacity: 0; left: -45%; }
+      15%  { opacity: 1; }
+      85%  { opacity: 0.95; }
+      100% { opacity: 0; left: 125%; }
+    }
+
+    @keyframes elementWaveMotion {
+      0%   { transform: translateY(0px) rotate(0deg) scale(1); }
+      22%  { transform: translateY(-10px) rotate(-0.65deg) scale(1.012); box-shadow: 0 12px 30px rgba(225, 29, 72, 0.22); }
+      48%  { transform: translateY(7px) rotate(0.55deg) scale(0.994); }
+      74%  { transform: translateY(-5px) rotate(-0.3deg) scale(1.005); }
+      100% { transform: translateY(0px) rotate(0deg) scale(1); }
+    }
+
+    body.wave-active .card,
+    body.wave-active .hero-banner,
+    body.wave-active .hub-shortcut,
+    body.wave-active .tutorial-item,
+    body.wave-active .changelog-row,
+    body.wave-active .faq-item,
+    body.wave-active .nav-item,
+    body.wave-active .sidebar-promo {
+      animation: elementWaveMotion 2.4s ease-in-out 1;
+    }
+
+    body.wave-active .kpi-card:nth-child(2),
+    body.wave-active .hub-shortcut:nth-child(2),
+    body.wave-active .changelog-row:nth-child(2),
+    body.wave-active .nav-item:nth-child(2) { animation-delay: 0.08s; }
+    body.wave-active .kpi-card:nth-child(3),
+    body.wave-active .hub-shortcut:nth-child(3),
+    body.wave-active .changelog-row:nth-child(3),
+    body.wave-active .nav-item:nth-child(3) { animation-delay: 0.16s; }
+    body.wave-active .kpi-card:nth-child(4),
+    body.wave-active .hub-shortcut:nth-child(4),
+    body.wave-active .changelog-row:nth-child(4),
+    body.wave-active .nav-item:nth-child(4) { animation-delay: 0.24s; }
+    body.wave-active .hub-shortcut:nth-child(5),
+    body.wave-active .changelog-row:nth-child(5),
+    body.wave-active .nav-item:nth-child(5) { animation-delay: 0.32s; }
+    body.wave-active .hub-shortcut:nth-child(6),
+    body.wave-active .changelog-row:nth-child(6),
+    body.wave-active .nav-item:nth-child(6) { animation-delay: 0.40s; }
+    body.wave-active .nav-item:nth-child(7) { animation-delay: 0.48s; }
+    body.wave-active .nav-item:nth-child(8) { animation-delay: 0.56s; }
+    body.wave-active .nav-item:nth-child(9) { animation-delay: 0.64s; }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .hub-shell { position: relative; z-index: 1; display: flex; width: 100%; min-height: 100vh; }
+
+    /* BARRITA IZQUIERDA SIEMPRE VISIBLE */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: rgba(9, 3, 5, 0.97);
+      backdrop-filter: blur(16px);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 14px 12px 12px;
+      z-index: 900;
+      overflow-y: auto;
+      transition: width 0.22s ease;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .brand-emblem {
+      width: 36px; height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, rgba(225, 29, 72, 0.36), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 59, 92, 0.58);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(225, 29, 72, 0.28);
+    }
+
+    .brand-title { font-weight: 800; font-size: 0.94rem; letter-spacing: 0.07em; text-transform: uppercase; line-height: 1.1; }
+    .brand-sub { font-family: var(--font-mono); font-size: 0.6rem; color: var(--accent-bright); letter-spacing: 0.08em; margin-top: 2px; }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 0 0 auto;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-align: left;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .nav-item:hover { background: rgba(225, 29, 72, 0.12); color: var(--text); }
+    .nav-item.active {
+      background: linear-gradient(90deg, #ff2e4c, #b91c1c);
+      color: #ffffff;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.32);
+    }
+    .nav-item svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .nav-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .sidebar-promo {
+      margin-top: auto;
+      padding-top: 12px;
+    }
+    .sidebar-promo-box {
+      background: linear-gradient(160deg, #1b0910 0%, #0d0407 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .sidebar-promo-badge { font-size: 0.68rem; font-weight: 800; color: var(--accent-bright); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+    .sidebar-promo-box p { font-size: 0.72rem; color: var(--muted); margin-bottom: 9px; line-height: 1.35; }
+
+    .btn-white-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 16px; border-radius: 999px;
+      background: linear-gradient(90deg, #ff3b5c, #dc2626);
+      color: #ffffff;
+      font-weight: 800; font-size: 0.8rem;
+      box-shadow: 0 8px 22px rgba(225, 29, 72, 0.30);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-white-pill:hover { filter: brightness(1.12); transform: translateY(-1px); }
+
+    .sidebar-socials { display: flex; justify-content: center; gap: 12px; padding: 10px 0 4px; color: var(--muted); font-size: 0.74rem; }
+    .sidebar-socials a:hover { color: var(--accent-bright); }
+    .sidebar-copy { text-align: center; font-size: 0.64rem; color: var(--dim); }
+
+    /* MAIN AREA */
+    .main-area {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      width: calc(100% - var(--sidebar-w));
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 800;
+      height: 64px;
+      background: rgba(7, 2, 4, 0.90);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 0 18px;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 10px; flex: 1; max-width: 500px; min-width: 0; }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .search-box {
+      position: relative; flex: 1; display: flex; align-items: center;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0 10px; height: 38px; min-width: 0;
+    }
+    .search-box svg { width: 15px; height: 15px; color: var(--dim); margin-right: 7px; flex-shrink: 0; }
+    .search-box input { flex: 1; background: transparent; border: none; outline: none; color: var(--text); font-size: 0.82rem; min-width: 0; }
+    .search-box input::placeholder { color: var(--dim); }
+    .kbd-hint {
+      font-family: var(--font-mono); font-size: 0.66rem; color: var(--dim);
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
+      border-radius: 6px; padding: 2px 5px; margin-left: 6px;
+    }
+
+    .search-results {
+      position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+      background: var(--bg-card-2); border: 1px solid var(--border-strong);
+      border-radius: 14px; padding: 6px; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.85);
+      display: none; z-index: 950; max-height: 280px; overflow-y: auto;
+    }
+    .search-results.open { display: block; }
+    .search-result-item {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 10px; border-radius: 9px; font-size: 0.82rem; text-align: left;
+    }
+    .search-result-item:hover { background: rgba(225, 29, 72, 0.18); }
+    .search-result-tag { font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent-bright); }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .wave-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 10px; border-radius: 999px;
+      background: rgba(225, 29, 72, 0.14); border: 1px solid rgba(255, 59, 92, 0.42);
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+      color: var(--accent-bright); white-space: nowrap;
+    }
+    .wave-btn:hover { background: rgba(225, 29, 72, 0.25); }
+
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 999px;
+      background: rgba(34, 197, 94, 0.10); border: 1px solid rgba(34, 197, 94, 0.30);
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+      color: #86efac; white-space: nowrap;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse-green 2.1s infinite; }
+
+    @keyframes pulse-green {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    .icon-btn {
+      position: relative; width: 36px; height: 36px; border-radius: 10px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; color: var(--muted);
+    }
+    .notif-badge {
+      position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px;
+      border-radius: 99px; background: var(--accent-bright); color: #fff; font-size: 0.6rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; border: 2px solid var(--bg-void);
+    }
+
+    .operator-chip {
+      display: flex; align-items: center; gap: 7px;
+      padding: 4px 10px 4px 4px; border-radius: 999px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      font-size: 0.74rem; font-weight: 600;
+    }
+    .operator-avatar {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-bright), #7f1d1d);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 800;
+    }
+
+    /* WORKSPACE & VIEW ROUTER */
+    .workspace {
+      flex: 1;
+      padding: 20px 22px 46px;
+      max-width: 1280px; width: 100%; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+
+    .view-section { display: none; flex-direction: column; gap: 18px; animation: viewFade 0.22s ease; }
+    .view-section.active { display: flex; }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .view-top-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .view-top-banner h2 { font-size: 1.45rem; font-weight: 900; letter-spacing: -0.02em; }
+    .view-top-banner p { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+
+    .btn-back-dash {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+    }
+    .btn-back-dash:hover { color: var(--text); border-color: var(--border-strong); }
+
+    .card {
+      background: linear-gradient(180deg, rgba(22, 8, 13, 0.96) 0%, rgba(12, 4, 7, 0.98) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      animation: cardBorderTone 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes cardBorderTone {
+      0%   { border-color: rgba(225, 29, 72, 0.16); }
+      50%  { border-color: rgba(255, 59, 92, 0.34); }
+      100% { border-color: rgba(153, 27, 27, 0.24); }
+    }
+
+    .section-header-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .section-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    .card-title { font-size: 1.08rem; font-weight: 800; }
+    .card-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .mono-tag { font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent-bright); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* HERO */
+    .hero-grid { display: grid; grid-template-columns: 1fr 290px; gap: 16px; }
+    .hero-banner {
+      position: relative; overflow: hidden; border-radius: 22px;
+      border: 1px solid var(--border-strong);
+      background: radial-gradient(circle at 75% 35%, rgba(225, 29, 72, 0.28), transparent 52%), linear-gradient(120deg, #090305 0%, #1a070d 55%, #070204 100%);
+      padding: 26px 28px;
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 215px;
+    }
+    .hero-banner-art { position: absolute; right: 14px; bottom: -10px; width: 200px; height: 190px; opacity: 0.24; pointer-events: none; }
+    .hero-kicker {
+      display: inline-flex; width: fit-content;
+      background: var(--accent-soft); border: 1px solid rgba(255, 59, 92, 0.5);
+      border-radius: 999px; padding: 4px 12px;
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+      color: var(--accent-bright); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .hero-banner h1 { font-size: clamp(1.55rem, 3vw, 2.35rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.08; margin-bottom: 8px; max-width: 600px; }
+    .hero-banner p { color: var(--muted); font-size: 0.88rem; max-width: 550px; margin-bottom: 18px; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 10px; position: relative; z-index: 2; }
+    .btn-accent-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--accent-soft); border: 1px solid rgba(255, 59, 92, 0.48);
+      color: var(--accent-bright); padding: 9px 16px; border-radius: 999px;
+      font-weight: 700; font-size: 0.8rem;
+    }
+
+    .build-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .build-head { display: flex; align-items: center; gap: 11px; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); }
+    .build-avatar { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-bright), #7f1d1d); display: flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0; }
+    .tag-verified { display: inline-block; font-size: 0.66rem; font-weight: 700; color: var(--accent-bright); background: var(--accent-soft); border: 1px solid rgba(255, 59, 92, 0.4); border-radius: 7px; padding: 2px 7px; margin-top: 3px; }
+    .meta-rows { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--border); padding-top: 10px; font-size: 0.78rem; color: var(--muted); }
+    .meta-row { display: flex; justify-content: space-between; gap: 8px; }
+    .meta-val { color: var(--text); font-family: var(--font-mono); font-size: 0.74rem; }
+
+    /* KPI GRID */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .kpi-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 15px 16px; cursor: pointer; }
+    .kpi-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .kpi-icon { width: 38px; height: 38px; border-radius: 11px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .kpi-label { font-size: 0.73rem; color: var(--muted); }
+    .kpi-value-row { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; }
+    .kpi-value { font-size: 1.2rem; font-weight: 800; }
+    .kpi-delta { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; color: var(--accent-bright); }
+    .sparkline { width: 58px; height: 28px; flex-shrink: 0; }
+
+    /* SHORTCUTS */
+    .hub-shortcuts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .hub-shortcut {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 15px; border-radius: 16px;
+      background: linear-gradient(180deg, rgba(26, 10, 16, 0.94), rgba(12, 4, 7, 0.98));
+      border: 1px solid var(--border); text-align: left;
+      transition: border-color 0.16s ease, transform 0.15s ease;
+    }
+    .hub-shortcut:hover { border-color: var(--accent-bright); transform: translateY(-2px); }
+    .hub-shortcut-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .hub-shortcut-icon { width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.74rem; flex-shrink: 0; }
+    .hub-shortcut h4 { font-size: 0.9rem; font-weight: 800; }
+    .hub-shortcut p { font-size: 0.74rem; color: var(--muted); }
+
+    /* NOVEDADES */
+    .changelog-list { display: flex; flex-direction: column; gap: 10px; }
+    .changelog-row { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); }
+    .changelog-num { width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); border: 1px solid rgba(255, 59, 92, 0.55); color: var(--accent-bright); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .changelog-text { font-size: 0.87rem; color: #ffe4e8; line-height: 1.5; }
+
+    /* ANDROID */
+    .android-card { border-color: rgba(34, 197, 94, 0.32); }
+    .steps-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .step-mini { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    .step-num { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 800; color: #4ade80; }
+    .step-mini h4 { font-size: 0.96rem; margin: 6px 0; }
+    .step-mini p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+    .terminal-box { background: #080305; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 0.78rem; }
+    .terminal-cmd { overflow-x: auto; white-space: nowrap; color: #f5d0d6; }
+    .terminal-cmd span { color: var(--accent-bright); }
+    .copy-btn { padding: 6px 12px; border-radius: 8px; background: var(--accent-soft); border: 1px solid rgba(255, 59, 92, 0.45); color: var(--accent-bright); font-size: 0.74rem; font-weight: 700; flex-shrink: 0; }
+
+    /* IPHONE / IOS */
+    .ios-card { border-color: rgba(245, 158, 11, 0.34); }
+    .ios-specs-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+    .ios-spec-box { background: rgba(245, 158, 11, 0.06); border: 1px solid rgba(245, 158, 11, 0.28); border-radius: 14px; padding: 16px; }
+    .ios-spec-box span { display: block; font-family: var(--font-mono); font-size: 0.7rem; color: #fcd34d; text-transform: uppercase; margin-bottom: 4px; }
+    .ios-spec-box strong { font-size: 0.94rem; color: var(--text); }
+
+    /* MUSIC */
+    .music-layout { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 18px; align-items: start; }
+    .music-cover { width: 108px; height: 108px; margin: 10px auto 14px; border-radius: 22px; background: radial-gradient(circle at 30% 30%, rgba(255, 46, 76, 0.45), #090305); border: 1px solid rgba(255, 59, 92, 0.6); display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 30px rgba(225, 29, 72, 0.25); }
+    .music-title { text-align: center; font-weight: 800; font-size: 1.06rem; }
+    .music-artist { text-align: center; font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
+    .music-progress { width: 100%; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-bottom: 6px; }
+    .music-progress-fill { height: 100%; width: 32%; background: linear-gradient(90deg, #ff3b5c, #ffffff); border-radius: 99px; transition: width 0.25s linear; }
+    .music-times { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.72rem; color: var(--dim); margin-bottom: 14px; }
+    .music-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 16px; }
+    .play-circle { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #ff3b5c, #dc2626); color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1rem; box-shadow: 0 8px 22px rgba(225, 29, 72, 0.4); }
+    .track-list { display: flex; flex-direction: column; gap: 8px; max-height: 410px; overflow-y: auto; }
+    .track-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 13px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); font-size: 0.83rem; text-align: left; }
+    .track-row small { display: block; color: var(--muted); font-size: 0.7rem; }
+    .track-row.active { border-color: rgba(255, 59, 92, 0.7); background: var(--accent-soft); color: #ffffff; font-weight: 700; }
+
+    /* TUTORIALS & FAQ */
+    .tutorials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .tutorial-item { padding: 18px; border-radius: 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); }
+    .tutorial-item h4 { font-size: 0.96rem; margin: 6px 0; }
+    .tutorial-item p { font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
+
+    .faq-stack { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .faq-item[open] { border-color: rgba(255, 59, 92, 0.55); }
+    .faq-q { padding: 16px; font-size: 0.92rem; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .faq-q::-webkit-details-marker { display: none; }
+    .faq-a { padding: 12px 16px 16px; font-size: 0.83rem; color: var(--muted); border-top: 1px solid rgba(255, 255, 255, 0.05); }
+
+    /* COMMUNITY & LINKS */
+    .links-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .link-tile { padding: 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); text-align: left; }
+    .link-tile:hover { border-color: var(--accent-bright); }
+    .link-tile-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.92rem; margin-bottom: 5px; }
+    .link-tile p { font-size: 0.78rem; color: var(--muted); }
+
+    .community-banner {
+      border-radius: 18px; padding: 24px;
+      background: radial-gradient(circle at 88% 20%, rgba(225, 29, 72, 0.30), transparent 55%), linear-gradient(135deg, #1b080e, #0c0306);
+      border: 1px solid rgba(255, 59, 92, 0.42);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .community-banner h4 { font-size: 1.25rem; font-weight: 900; }
+    .community-banner p { font-size: 0.86rem; color: var(--muted); max-width: 600px; }
+
+    .footer { border-top: 1px solid var(--border); padding: 16px 22px; max-width: 1280px; width: 100%; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.74rem; color: var(--dim); }
+
+    .sidebar-backdrop { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.72); z-index: 880; }
+    .sidebar-backdrop.open { display: block; }
+
+    @media (max-width: 1120px) {
+      .hub-shortcuts-grid, .tutorials-grid, .music-layout { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* EN PANTALLAS PEQUEÑAS: LA BARRITA IZQUIERDA SIGUE SIEMPRE VISIBLE EN MODO COMPACTO */
+    @media (max-width: 820px) {
+      .mobile-menu-btn { display: flex; }
+      .sidebar {
+        width: var(--sidebar-mini-w);
+        padding: 10px 6px;
+      }
+      .sidebar .brand-text,
+      .sidebar .sidebar-promo,
+      .sidebar .sidebar-socials,
+      .sidebar .sidebar-copy {
+        display: none;
+      }
+      .sidebar .sidebar-brand {
+        justify-content: center;
+        padding: 4px 0 10px;
+      }
+      .sidebar .nav-item {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 3px;
+        padding: 8px 3px;
+        text-align: center;
+      }
+      .sidebar .nav-label {
+        font-size: 0.58rem;
+        line-height: 1.1;
+        max-width: 100%;
+      }
+
+      /* Si el usuario toca ☰ para expandir la barra izquierda */
+      .sidebar.expanded {
+        width: 236px;
+        padding: 16px 12px 12px;
+        box-shadow: 12px 0 40px rgba(0, 0, 0, 0.85);
+      }
+      .sidebar.expanded .brand-text,
+      .sidebar.expanded .sidebar-promo,
+      .sidebar.expanded .sidebar-socials,
+      .sidebar.expanded .sidebar-copy {
+        display: block;
+      }
+      .sidebar.expanded .sidebar-socials { display: flex; }
+      .sidebar.expanded .sidebar-brand { justify-content: flex-start; padding: 4px 6px 12px; }
+      .sidebar.expanded .nav-item {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 9px 11px;
+        text-align: left;
+      }
+      .sidebar.expanded .nav-label { font-size: 0.84rem; }
+
+      .main-area {
+        margin-left: var(--sidebar-mini-w);
+        width: calc(100% - var(--sidebar-mini-w));
+      }
+
+      .hero-grid, .steps-3, .ios-specs-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .workspace { padding: 14px 12px 36px; }
+      .topbar { padding: 0 12px; }
+      .kpi-grid, .links-grid { grid-template-columns: 1fr; }
+      .status-pill, .kbd-hint, .operator-chip { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="crimson-aura" aria-hidden="true"></div>
+<div class="wave-sweep" id="waveSweep" aria-hidden="true"></div>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<div class="hub-shell">
+  <!-- BARRITA IZQUIERDA (TODAS LAS OPCIONES SIEMPRE VISIBLES) -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand" data-go="dashboard">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff3b5c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L4 7l8 5 8-5-8-5z"/>
+          <path d="M4 12l8 5 8-5"/>
+          <path d="M4 17l8 5 8-5"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">HELL'S LARP</div>
+        <div class="brand-sub">CRIMSON HUB</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menú principal">
+      <button class="nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span class="nav-label">Dashboard</span>
+      </button>
+      <button class="nav-item" data-view="novedades">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+        <span class="nav-label">Novedades</span>
+      </button>
+      <button class="nav-item" data-view="android">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
+        <span class="nav-label">Android</span>
+      </button>
+      <button class="nav-item" data-view="ios">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c-1.5 0-3 1-3 2.5C9 7 10.5 8 12 8s3-1 3-2.5C15 4 13.5 3 12 3z"/><rect x="5" y="8" width="14" height="13" rx="3"/></svg>
+        <span class="nav-label">iPhone</span>
+      </button>
+      <button class="nav-item" data-view="musica">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span class="nav-label">Música</span>
+      </button>
+      <button class="nav-item" data-view="tutoriales">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span class="nav-label">Tutoriales</span>
+      </button>
+      <button class="nav-item" data-view="ayuda">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span class="nav-label">Ayuda</span>
+      </button>
+      <button class="nav-item" data-view="comunidad">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <span class="nav-label">Comunidad</span>
+      </button>
+      <button class="nav-item" data-view="links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span class="nav-label">Links</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-promo">
+      <div class="sidebar-promo-box">
+        <div class="sidebar-promo-badge">BUILD 4.2.1 · 0.2</div>
+        <p>Descarga oficial Android con Shizuku, Root y Doble Panel.</p>
+        <button class="btn-white-pill" style="width:100%;" data-go="android">Descargar APK →</button>
+      </div>
+    </div>
+
+    <div class="sidebar-socials">
+      <a href="https://discord.gg/bj5m4gnSG" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://telegram.org" target="_blank" rel="noopener noreferrer">Telegram</a>
+    </div>
+    <div class="sidebar-copy">© 2026 Cesar Larp</div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Expandir barrita izquierda">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="hubSearchInput" placeholder="Buscar sección o canción (Virgen, Peli de Terror...)" autocomplete="off">
+          <span class="kbd-hint">⌘K</span>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="wave-btn" id="triggerWaveBtn" title="Lanzar ola ahora">🌊 Ola</button>
+        <div class="status-pill"><span class="status-dot"></span> Online</div>
+        <button class="icon-btn" title="Ver Novedades" data-go="novedades">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-badge">8</span>
+        </button>
+        <button class="operator-chip" data-go="dashboard">
+          <span class="operator-avatar">HL</span>
+          <span>0.2 OFICIAL</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+
+      <!-- VISTA 1: DASHBOARD -->
+      <section class="view-section active" id="view-dashboard">
+        <div class="hero-grid">
+          <div class="hero-banner">
+            <svg class="hero-banner-art" viewBox="0 0 220 220" fill="none">
+              <circle cx="120" cy="110" r="86" stroke="#ff3b5c" stroke-width="1.2" stroke-dasharray="6 6"/>
+              <circle cx="120" cy="110" r="58" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+              <path d="M120 35L180 70v80l-60 35-60-35V70l60-35z" stroke="#e11d48" stroke-width="1.5"/>
+            </svg>
+            <div>
+              <div class="hero-kicker">CRIMSON EDITION // BUILD v4.2.1 · 0.2 OFICIAL</div>
+              <h1>Bienvenido a HELLS HUB</h1>
+              <p>Centro oficial de <strong>HELL'S LARP INJECTOR</strong>. Todas las secciones están disponibles en la barra izquierda para abrir cada apartado por separado.</p>
+            </div>
+            <div class="hero-cta-row">
+              <button class="btn-white-pill" data-go="android">Ir a Android (APK) →</button>
+              <button class="btn-accent-pill" data-go="musica">Escuchar HELL'S Music</button>
+            </div>
+          </div>
+
+          <aside class="card build-card">
+            <div>
+              <div class="mono-tag">Estado de la Build</div>
+              <div class="build-head" style="margin-top:8px;">
+                <div class="build-avatar">HL</div>
+                <div>
+                  <div style="font-weight:800;font-size:0.94rem;">HELL'S LARP</div>
+                  <span class="tag-verified">0.2 OFICIAL</span>
+                </div>
+              </div>
+            </div>
+            <div class="meta-rows">
+              <div class="meta-row"><span>SHA256</span><span class="meta-val">7f9a...3c41</span></div>
+              <div class="meta-row"><span>Android</span><span class="meta-val" style="color:#4ade80;">Disponible</span></div>
+              <div class="meta-row"><span>iPhone / iOS</span><span class="meta-val" style="color:#fbbf24;">En desarrollo (PoC)</span></div>
+              <div class="meta-row"><span>Playlist</span><span class="meta-val" style="color:#ff3b5c;">8 Pistas</span></div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="card kpi-card" data-go="novedades">
+            <div class="kpi-left">
+              <div class="kpi-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff3b5c" stroke-width="2"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9 12 2"/></svg></div>
+              <div>
+                <div class="kpi-label">Versión Actual</div>
+                <div class="kpi-value-row"><span class="kpi-value">0.2</span><span class="kpi-delta">OFICIAL</span></div>
+              </div>
+            </div>
+            <svg class="sparkline" viewBox="0 0 70 32"><path d="M2 26 Q18 14 32 20 T68 6" fill="none" stroke="#ff3b5c" stroke-width="2"/></svg>
+          </div>
+
+          <div class="card kpi-card" data-go="android">
+            <div class="kpi-left">
+              <div class="kpi-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg></div>
+              <div>
+                <div class="kpi-label">Android</div>
+                <div class="kpi-value-row"><span class="kpi-value">APK</span><span class="kpi-delta" style="color:#4ade80;">Shizuku / Root</span></div>
+              </div>
+            </div>
+            <svg class="sparkline" viewBox="0 0 70 32"><path d="M2 28 Q20 22 36 14 T68 5" fill="none" stroke="#22c55e" stroke-width="2"/></svg>
+          </div>
+
+          <div class="card kpi-card" data-go="ios">
+            <div class="kpi-left">
+              <div class="kpi-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+              <div>
+                <div class="kpi-label">iPhone / iOS</div>
+                <div class="kpi-value-row"><span class="kpi-value">PoC</span><span class="kpi-delta" style="color:#fbbf24;">En Dev</span></div>
+              </div>
+            </div>
+            <svg class="sparkline" viewBox="0 0 70 32"><path d="M2 24 Q24 20 42 15 T68 12" fill="none" stroke="#f59e0b" stroke-width="2"/></svg>
+          </div>
+
+          <div class="card kpi-card" data-go="musica">
+            <div class="kpi-left">
+              <div class="kpi-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+              <div>
+                <div class="kpi-label">HELL'S Music</div>
+                <div class="kpi-value-row"><span class="kpi-value">8</span><span class="kpi-delta">Pistas</span></div>
+              </div>
+            </div>
+            <svg class="sparkline" viewBox="0 0 70 32"><path d="M2 26 Q18 12 38 18 T68 6" fill="none" stroke="#fb7185" stroke-width="2"/></svg>
+          </div>
+        </div>
+
+        <div>
+          <div style="margin-bottom:12px;"><span class="mono-tag">ACCESO RÁPIDO A SECCIONES</span></div>
+          <div class="hub-shortcuts-grid">
+            <button class="hub-shortcut" data-go="novedades">
+              <div class="hub-shortcut-left">
+                <div class="hub-shortcut-icon" style="background:rgba(225,29,72,0.18);color:#ff3b5c;">NEW</div>
+                <div><h4>Novedades</h4><p>8 mejoras de la build 0.2</p></div>
+              </div>
+              <span>→</span>
+            </button>
+            <button class="hub-shortcut" data-go="android">
+              <div class="hub-shortcut-left">
+                <div class="hub-shortcut-icon" style="background:rgba(34,197,94,0.16);color:#4ade80;">AND</div>
+                <div><h4>Android (APK)</h4><p>Instalación, Shizuku y descarga</p></div>
+              </div>
+              <span>→</span>
+            </button>
+            <button class="hub-shortcut" data-go="ios">
+              <div class="hub-shortcut-left">
+                <div class="hub-shortcut-icon" style="background:rgba(245,158,11,0.16);color:#fbbf24;">iOS</div>
+                <div><h4>iPhone / iOS</h4><p>Estado PoC arm64e y TrollStore</p></div>
+              </div>
+              <span>→</span>
+            </button>
+            <button class="hub-shortcut" data-go="musica">
+              <div class="hub-shortcut-left">
+                <div class="hub-shortcut-icon" style="background:rgba(255,59,92,0.20);color:#ff3b5c;">SFX</div>
+                <div><h4>HELL'S Music</h4><p>Virgen, Hágalo, Peli de Terror y más</p></div>
+              </div>
+              <span>→</span>
+            </button>
+            <button class="hub-shortcut" data-go="tutoriales">
+              <div class="hub-shortcut-left">
+                <div class="hub-shortcut-icon" style="background:rgba(251,113,133,0.16);color:#fda4af;">DOC</div>
+                <div><h4>Tutoriales</h4><p>Guías de parches .larp y Root</p></div>
+              </div>
+              <span>→</span>
+            </button>
+            <button class="hub-shortcut" data-go="links">
+              <div class="hub-shortcut-left">
+                <div class="hub-shortcut-icon" style="background:rgba(255,255,255,0.10);color:#ffffff;">LNK</div>
+                <div><h4>Links Oficiales</h4><p>Discord, GitHub y Telegram</p></div>
+              </div>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 2: NOVEDADES -->
+      <section class="view-section" id="view-novedades">
+        <div class="view-top-banner">
+          <div>
+            <span class="mono-tag">CHANGELOG // BUILD 0.2 OFICIAL</span>
+            <h2>Novedades de la Versión</h2>
+            <p>Resumen completo de cambios incluidos en HELL'S LARP INJECTOR.</p>
+          </div>
+          <button class="btn-back-dash" data-go="dashboard">← Volver al Dashboard</button>
+        </div>
+
+        <article class="card">
+          <div class="section-header-bar">
+            <div>
+              <h3 class="card-title">Notas de lanzamiento v4.2.1 · 0.2 OFICIAL</h3>
+              <p class="card-sub">Todas las mejoras de interfaz, motor .larp y exploradores.</p>
+            </div>
+            <span class="section-badge" style="background:var(--accent-soft);color:var(--accent-bright);border:1px solid rgba(255,59,92,0.4);">8 Mejoras</span>
+          </div>
+
+          <div class="changelog-list">
+            <div class="changelog-row"><span class="changelog-num">01</span><div class="changelog-text">Rediseño completo <strong>Crimson Edition</strong> en negro profundo y rojo carmesí dinámico con efecto ola periódico en la web.</div></div>
+            <div class="changelog-row"><span class="changelog-num">02</span><div class="changelog-text">Interruptores <strong>ON/OFF</strong> por cada tarjeta de parche <code>.larp</code>: activa para inyectar o desactiva para restaurar con confirmación.</div></div>
+            <div class="changelog-row"><span class="changelog-num">03</span><div class="changelog-text">Nueva vista <strong>Inyecciones Activas</strong> junto a <strong>Parches</strong> con estado animado y prevención de duplicados.</div></div>
+            <div class="changelog-row"><span class="changelog-num">04</span><div class="changelog-text">Respaldo original protegido (<code>HellsBackups</code>): al desactivar un parche se restaura el original sin borrar la copia de seguridad.</div></div>
+            <div class="changelog-row"><span class="changelog-num">05</span><div class="changelog-text">Visualización del tamaño del paquete <code>.larp</code> y del tamaño real descomprimido en el inspector de cada parche.</div></div>
+            <div class="changelog-row"><span class="changelog-num">06</span><div class="changelog-text">Explorador <strong>Doble Panel</strong> (estilo MT Manager) y Explorador Root renovados con acceso a <code>/data/user/0/</code> y cálculo <code>du</code>.</div></div>
+            <div class="changelog-row"><span class="changelog-num">07</span><div class="changelog-text">Controles rápidos en parches: <strong>Forzar Cierre</strong>, <strong>Limpiar Caché</strong> y <strong>Restaurar Todo</strong>.</div></div>
+            <div class="changelog-row"><span class="changelog-num">08</span><div class="changelog-text">Reproductor <strong>HELL'S Music</strong> ampliado con <strong>Virgen</strong>, <strong>Hágalo</strong>, <strong>Peli de Terror</strong> y soporte para audio local.</div></div>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-white-pill" data-go="android">Ir a descargar APK (Android) →</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- VISTA 3: ANDROID -->
+      <section class="view-section" id="view-android">
+        <div class="view-top-banner">
+          <div>
+            <span class="mono-tag" style="color:#4ade80;">PLATAFORMA ANDROID // SHIZUKU &amp; ROOT</span>
+            <h2>Android — Descarga e Instalación</h2>
+            <p>Sección exclusiva para dispositivos Android (versiones 11 a 15).</p>
+          </div>
+          <button class="btn-back-dash" data-go="dashboard">← Volver al Dashboard</button>
+        </div>
+
+        <article class="card android-card">
+          <div class="section-header-bar">
+            <div>
+              <h3 class="card-title">HELL'S LARP INJECTOR (APK Oficial)</h3>
+              <p class="card-sub">Sigue estos 3 pasos para configurar Shizuku o Root sin errores.</p>
+            </div>
+            <span class="section-badge" style="background:rgba(34,197,94,0.14);color:#4ade80;border:1px solid rgba(34,197,94,0.4);">Estable · Build 4.2.1</span>
+          </div>
+
+          <div class="steps-3">
+            <div class="step-mini">
+              <span class="step-num">PASO 01</span>
+              <h4>Orígenes Desconocidos</h4>
+              <p>Habilita la instalación externa en tu dispositivo y otorga el permiso de <strong>Acceso a todos los archivos</strong> al abrir la app.</p>
+            </div>
+            <div class="step-mini">
+              <span class="step-num">PASO 02</span>
+              <h4>Vínculo Shizuku o Root</h4>
+              <p>Para equipos sin Root, inicia Shizuku vía depuración inalámbrica o ADB. Si usas Magisk, KernelSU o APatch, concede Root.</p>
+            </div>
+            <div class="step-mini">
+              <span class="step-num">PASO 03</span>
+              <h4>Inyección .larp ON/OFF</h4>
+              <p>Importa tu archivo <code>.larp</code> o créalo desde el Explorador / Doble Panel y activa el interruptor con respaldo seguro.</p>
+            </div>
+          </div>
+
+          <div class="terminal-box" style="margin-bottom:18px;">
+            <div class="terminal-cmd"><span>adb shell sh</span> /sdcard/Android/data/moe.shizuku.privileged.api/start.sh</div>
+            <button class="copy-btn" id="copyAdbBtn">Copiar ADB</button>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+            <button class="btn-white-pill" data-go="links">Descargar APK Oficial (Android) →</button>
+            <span class="mono-tag" style="color:var(--muted);">SHA256: 7f9a...3c41 · Build 4.2.1 Stable</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- VISTA 4: IPHONE / IOS -->
+      <section class="view-section" id="view-ios">
+        <div class="view-top-banner">
+          <div>
+            <span class="mono-tag" style="color:#fbbf24;">PLATAFORMA IPHONE // ARQUITECTURA DARWIN</span>
+            <h2>iPhone / iOS — Estado del Proyecto</h2>
+            <p>Sección exclusiva para dispositivos Apple, separada de Android.</p>
+          </div>
+          <button class="btn-back-dash" data-go="dashboard">← Volver al Dashboard</button>
+        </div>
+
+        <article class="card ios-card">
+          <div class="section-header-bar">
+            <div>
+              <h3 class="card-title">Entorno Nativo Darwin / iOS</h3>
+              <p class="card-sub">Pruebas de concepto internas (Proof of Concept).</p>
+            </div>
+            <span class="section-badge" style="background:rgba(245,158,11,0.14);color:#fcd34d;border:1px solid rgba(245,158,11,0.4);">En Desarrollo (PoC)</span>
+          </div>
+
+          <p style="font-size:0.9rem;color:var(--muted);max-width:860px;line-height:1.65;">
+            La compilación pública para iPhone aún no está disponible. Debido a las estrictas directivas de firma y aislamiento de iOS (<strong>PAC, CS_RESTRICT y mitigaciones JIT</strong>), el motor de inyección se mantiene en fase de laboratorio. Cualquier archivo IPA externo que asegure ejecutar HELL'S LARP sin TrollStore o Jailbreak es falso.
+          </p>
+
+          <div class="ios-specs-3">
+            <div class="ios-spec-box">
+              <span>Arquitectura Objetivo</span>
+              <strong>Apple Silicon arm64e</strong>
+            </div>
+            <div class="ios-spec-box">
+              <span>Compatibilidad PoC</span>
+              <strong>iOS 15.0 – 16.5 (TrollStore)</strong>
+            </div>
+            <div class="ios-spec-box">
+              <span>Lanzamiento Público</span>
+              <strong>Por definir (TBD)</strong>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- VISTA 5: HELL'S MUSIC -->
+      <section class="view-section" id="view-musica">
+        <div class="view-top-banner">
+          <div>
+            <span class="mono-tag">HELL'S AUDIO STUDIO</span>
+            <h2>Reproductor HELL'S Music</h2>
+            <p>Playlist Crimson con pistas atmosféricas o carga tu propio MP3/WAV local.</p>
+          </div>
+          <button class="btn-back-dash" data-go="dashboard">← Volver al Dashboard</button>
+        </div>
+
+        <div class="music-layout">
+          <article class="card">
+            <div class="music-cover">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#ff3b5c" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <div class="music-title" id="trackTitle">Virgen</div>
+            <div class="music-artist" id="trackArtist">Hells Crimson Mix</div>
+
+            <div class="music-progress"><div class="music-progress-fill" id="musicFill"></div></div>
+            <div class="music-times"><span id="timeCurrent">00:00</span><span id="timeTotal">03:18</span></div>
+
+            <div class="music-controls">
+              <button class="icon-btn" id="prevTrackBtn" title="Anterior">⏮</button>
+              <button class="play-circle" id="playPauseBtn" title="Reproducir / Pausar">▶</button>
+              <button class="icon-btn" id="nextTrackBtn" title="Siguiente">⏭</button>
+            </div>
+
+            <div style="text-align:center;">
+              <label class="btn-accent-pill" style="cursor:pointer;">
+                Cargar MP3 / Audio Local
+                <input type="file" id="localAudioInput" accept="audio/*" style="display:none;">
+              </label>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="section-header-bar">
+              <div>
+                <span class="mono-tag">PLAYLIST · 8 PISTAS</span>
+                <h3 class="card-title">Selección HELL'S Music</h3>
+              </div>
+            </div>
+            <div class="track-list" id="trackList">
+              <button class="track-row active" data-idx="0"><div><span>01 · Virgen</span><small>Hells Crimson Mix</small></div><span>03:18</span></button>
+              <button class="track-row" data-idx="1"><div><span>02 · Hágalo</span><small>Night Club Dark Mix</small></div><span>02:56</span></button>
+              <button class="track-row" data-idx="2"><div><span>03 · Peli de Terror</span><small>Urbano / Crimson Bass</small></div><span>03:09</span></button>
+              <button class="track-row" data-idx="3"><div><span>04 · Crimson Eclipse</span><small>Hells Phonk Studio</small></div><span>02:44</span></button>
+              <button class="track-row" data-idx="4"><div><span>05 · Bloodline (Slowed)</span><small>Midnight Drift</small></div><span>03:27</span></button>
+              <button class="track-row" data-idx="5"><div><span>06 · PHONK - Eternity</span><small>Hells Music Studio</small></div><span>03:12</span></button>
+              <button class="track-row" data-idx="6"><div><span>07 · DARK METAL - Inferno</span><small>Hells Music Studio</small></div><span>02:48</span></button>
+              <button class="track-row" data-idx="7"><div><span>08 · Night Vibes - Lost</span><small>Hells Music Studio</small></div><span>03:34</span></button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VISTA 6: TUTORIALES -->
+      <section class="view-section" id="view-tutoriales">
+        <div class="view-top-banner">
+          <div>
+            <span class="mono-tag">MANUAL TÉCNICO</span>
+            <h2>Guías y Tutoriales (.larp)</h2>
+            <p>Procedimientos paso a paso para parches, respaldos, Root y Doble Panel.</p>
+          </div>
+          <button class="btn-back-dash" data-go="dashboard">← Volver al Dashboard</button>
+        </div>
+
+        <div class="tutorials-grid">
+          <article class="tutorial-item">
+            <span class="mono-tag">DOC-01 // BÁSICO</span>
+            <h4>Cómo crear tu primer parche .larp</h4>
+            <p>Abre la pestaña Explorador o Doble Panel, selecciona el archivo objetivo de la app, adjunta tu archivo modificado y asígnale un nombre para compilar el paquete con <code>manifest.json</code>.</p>
+          </article>
+
+          <article class="tutorial-item">
+            <span class="mono-tag">DOC-02 // ROOT</span>
+            <h4>Explorador Root en /data/user/0/</h4>
+            <p>Activa el interruptor de Root File Explorer en dispositivos con Magisk, KernelSU o APatch, navega por rutas privadas, calcula tamaño real con <code>du</code> y aplica permisos <code>chmod 644 / 755</code>.</p>
+          </article>
+
+          <article class="tutorial-item">
+            <span class="mono-tag">DOC-03 // RESPALDOS</span>
+            <h4>Interruptores ON/OFF y HellsBackups</h4>
+            <p>Al activar un parche, el sistema crea primero una copia original en <code>.hell-original.bak</code> o en <code>HellsBackups</code>. Al apagar el interruptor, restaura el original conservando tu respaldo.</p>
+          </article>
+
+          <article class="tutorial-item">
+            <span class="mono-tag">DOC-04 // MT STYLE</span>
+            <h4>Uso del Doble Panel</h4>
+            <p>Visualiza almacenamiento compartido a la izquierda y rutas del sistema Root a la derecha simultáneamente para ubicar objetivos y generar parches <code>.larp</code> en segundos.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- VISTA 7: AYUDA & FAQ -->
+      <section class="view-section" id="view-ayuda">
+        <div class="view-top-banner">
+          <div>
+            <span class="mono-tag">SOPORTE TÉCNICO</span>
+            <h2>Ayuda y Preguntas Frecuentes</h2>
+            <p>Resolución de errores comunes, permisos y compatibilidad.</p>
+          </div>
+          <button class="btn-back-dash" data-go="dashboard">← Volver al Dashboard</button>
+        </div>
+
+        <div class="faq-stack">
+          <details class="faq-item" open>
+            <summary class="faq-q">¿Requiere Root obligatorio en Android? <span>+</span></summary>
+            <div class="faq-a">No. Puedes operar en <code>/storage/emulated/0/Android/data</code> usando Shizuku sin Root. El acceso Root (Magisk, KernelSU o APatch) solo es necesario para rutas internas en <code>/data/user/0/</code>.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">¿Ya existe versión oficial para iPhone? <span>+</span></summary>
+            <div class="faq-a">Todavía no. Puedes consultar el estado exacto en la sección dedicada <strong>iPhone</strong> de la barra izquierda; actualmente está en fase de prueba interna (PoC) para TrollStore/Jailbreak.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">¿Puedo subir mis canciones MP3 al reproductor? <span>+</span></summary>
+            <div class="faq-a">Sí. En la sección <strong>Música</strong> puedes usar las 8 pistas integradas o pulsar <em>Cargar MP3 / Audio Local</em> para reproducir cualquier archivo de tu dispositivo.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">¿Se pierden mis parches o respaldos al actualizar? <span>+</span></summary>
+            <div class="faq-a">No. Instala el nuevo APK encima de tu instalación actual sin desinstalar; tus paquetes <code>.larp</code> y respaldos <code>HellsBackups</code> se conservan intactos.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- VISTA 8: COMUNIDAD -->
+      <section class="view-section" id="view-comunidad">
+        <div class="view-top-banner">
+          <div>
+            <span class="mono-tag">RED DE OPERADORES</span>
+            <h2>Comunidad Oficial</h2>
+            <p>Únete al servidor de Discord para soporte, keys y parches .larp.</p>
+          </div>
+          <button class="btn-back-dash" data-go="dashboard">← Volver al Dashboard</button>
+        </div>
+
+        <aside class="community-banner">
+          <div>
+            <span class="mono-tag">ÚNETE AHORA</span>
+            <h4 style="margin-top:6px;">HELL'S LARP HUB — COMUNIDAD</h4>
+            <p style="margin-top:8px;">Accede al servidor oficial de Discord para descargar las últimas builds de Android, pedir ayuda técnica, reportar bugs y compartir módulos <code>.larp</code> con otros usuarios.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="https://discord.gg/bj5m4gnSG" target="_blank" rel="noopener noreferrer" class="btn-white-pill">Unirse al Discord →</a>
+            <button class="btn-accent-pill" data-go="links">Ver todos los Links</button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- VISTA 9: LINKS OFICIALES -->
+      <section class="view-section" id="view-links">
+        <div class="view-top-banner">
+          <div>
+            <span class="mono-tag">REPOSITORIOS Y CANALES</span>
+            <h2>Links Oficiales</h2>
+            <p>Únicos enlaces autorizados para descargas, código fuente y avisos.</p>
+          </div>
+          <button class="btn-back-dash" data-go="dashboard">← Volver al Dashboard</button>
+        </div>
+
+        <article class="card">
+          <div class="links-grid">
+            <a href="https://discord.gg/bj5m4gnSG" target="_blank" rel="noopener noreferrer" class="link-tile">
+              <div class="link-tile-head"><span>Discord Oficial</span><span>↗</span></div>
+              <p>Soporte directo, keys, parches y comunidad.</p>
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-tile">
+              <div class="link-tile-head"><span>GitHub Releases</span><span>↗</span></div>
+              <p>Repositorio oficial de builds y actualizaciones.</p>
+            </a>
+            <a href="https://telegram.org" target="_blank" rel="noopener noreferrer" class="link-tile">
+              <div class="link-tile-head"><span>Telegram</span><span>↗</span></div>
+              <p>Canal de avisos críticos y novedades.</p>
+            </a>
+            <button class="link-tile" data-go="novedades">
+              <div class="link-tile-head"><span>Changelog 0.2</span><span>→</span></div>
+              <p>Ver todas las mejoras de esta versión.</p>
+            </button>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <span>HELL'S LARP INJECTOR — Crimson Edition · Gestión de parches .larp y análisis de almacenamiento.</span>
+      <span>SYS_REV: 2026.12 · © 2026 Cesar Larp. Todos los derechos reservados.</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const VALID_VIEWS = ['dashboard', 'novedades', 'android', 'ios', 'musica', 'tutoriales', 'ayuda', 'comunidad', 'links'];
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const navButtons = document.querySelectorAll('.nav-item[data-view]');
+    const viewSections = document.querySelectorAll('.view-section');
+
+    function closeExpandedSidebar() {
+      sidebar.classList.remove('expanded');
+      backdrop.classList.remove('open');
+    }
+
+    function openView(viewName, updateHash) {
+      const target = VALID_VIEWS.includes(viewName) ? viewName : 'dashboard';
+      viewSections.forEach(sec => sec.classList.toggle('active', sec.id === 'view-' + target));
+      navButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.view === target));
+      closeExpandedSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (updateHash !== false) {
+        const nextHash = '#' + target;
+        if (window.location.hash !== nextHash) history.pushState(null, '', nextHash);
+      }
+    }
+
+    navButtons.forEach(btn => btn.addEventListener('click', () => openView(btn.dataset.view)));
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-go]');
+      if (trigger) {
+        e.preventDefault();
+        openView(trigger.dataset.go);
+      }
+    });
+
+    window.addEventListener('popstate', () => {
+      const h = (window.location.hash || '').replace('#', '');
+      openView(VALID_VIEWS.includes(h) ? h : 'dashboard', false);
+    });
+
+    const initialHash = (window.location.hash || '').replace('#', '');
+    if (VALID_VIEWS.includes(initialHash)) openView(initialHash, false);
+
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('expanded');
+      backdrop.classList.toggle('open');
+    });
+    backdrop.addEventListener('click', closeExpandedSidebar);
+
+    // OLA PERIÓDICA CARMESÍ (cada 18 segundos + botón manual)
+    const waveSweep = document.getElementById('waveSweep');
+    const triggerWaveBtn = document.getElementById('triggerWaveBtn');
+    let waveBusy = false;
+
+    function triggerPageWave() {
+      if (waveBusy) return;
+      waveBusy = true;
+      document.body.classList.remove('wave-active');
+      waveSweep.classList.remove('active');
+      void document.body.offsetWidth;
+      document.body.classList.add('wave-active');
+      waveSweep.classList.add('active');
+      setTimeout(() => {
+        document.body.classList.remove('wave-active');
+        waveSweep.classList.remove('active');
+        waveBusy = false;
+      }, 2700);
+    }
+
+    triggerWaveBtn.addEventListener('click', triggerPageWave);
+    setTimeout(triggerPageWave, 2500);
+    setInterval(triggerPageWave, 18000);
+
+    // Buscador rápido (⌘K)
+    const searchInput = document.getElementById('hubSearchInput');
+    const searchResults = document.getElementById('searchResults');
+    const indexItems = [
+      { label: 'Dashboard Principal', tag: 'INICIO', view: 'dashboard' },
+      { label: 'Novedades de la versión 0.2 OFICIAL', tag: 'NOVEDADES', view: 'novedades' },
+      { label: 'Despliegue Android & Descarga APK', tag: 'ANDROID', view: 'android' },
+      { label: 'Estado iPhone / iOS (PoC TrollStore)', tag: 'iPHONE', view: 'ios' },
+      { label: 'HELL\'S Music: Virgen, Hágalo, Peli de Terror...', tag: 'AUDIO', view: 'musica' },
+      { label: 'Tutoriales (.larp, Root, Doble Panel)', tag: 'GUÍAS', view: 'tutoriales' },
+      { label: 'Ayuda y Preguntas Frecuentes (FAQ)', tag: 'AYUDA', view: 'ayuda' },
+      { label: 'Comunidad Discord Oficial', tag: 'COMUNIDAD', view: 'comunidad' },
+      { label: 'Links Oficiales y Repositorios', tag: 'LINKS', view: 'links' }
+    ];
+
+    function renderSearch(q) {
+      const term = q.trim().toLowerCase();
+      if (!term) { searchResults.classList.remove('open'); return; }
+      const matches = indexItems.filter(i => i.label.toLowerCase().includes(term) || i.tag.toLowerCase().includes(term));
+      searchResults.innerHTML = matches.length
+        ? matches.map(m => `<button class="search-result-item" data-search-view="${m.view}"><span>${m.label}</span><span class="search-result-tag">${m.tag}</span></button>`).join('')
+        : '<div class="search-result-item" style="color:#c29fa7;">Sin coincidencias</div>';
+      searchResults.classList.add('open');
+      searchResults.querySelectorAll('[data-search-view]').forEach(el => {
+        el.addEventListener('click', () => {
+          searchResults.classList.remove('open');
+          searchInput.value = '';
+          openView(el.dataset.searchView);
+        });
+      });
+    }
+
+    searchInput.addEventListener('input', () => renderSearch(searchInput.value));
+    document.addEventListener('click', (e) => {
+      if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) searchResults.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    // Copiar ADB
+    const copyBtn = document.getElementById('copyAdbBtn');
+    const adbText = 'adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh';
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(adbText);
+        copyBtn.textContent = '¡Copiado!';
+        setTimeout(() => { copyBtn.textContent = 'Copiar ADB'; }, 1600);
+      } catch (_) {}
+    });
+
+    // Reproductor HELL'S Music
+    const tracks = [
+      { title: 'Virgen', artist: 'Hells Crimson Mix', duration: '03:18', sec: 198, notes: [130.8, 155.6, 174.6, 196.0], tempoMs: 420 },
+      { title: 'Hágalo', artist: 'Night Club Dark Mix', duration: '02:56', sec: 176, notes: [110.0, 130.8, 146.8, 164.8], tempoMs: 360 },
+      { title: 'Peli de Terror', artist: 'Urbano / Crimson Bass', duration: '03:09', sec: 189, notes: [98.0, 103.8, 130.8, 146.8], tempoMs: 390 },
+      { title: 'Crimson Eclipse', artist: 'Hells Phonk Studio', duration: '02:44', sec: 164, notes: [87.3, 103.8, 130.8, 116.5], tempoMs: 330 },
+      { title: 'Bloodline (Slowed)', artist: 'Midnight Drift', duration: '03:27', sec: 207, notes: [82.4, 98.0, 110.0, 123.5], tempoMs: 480 },
+      { title: 'PHONK - Eternity', artist: 'Hells Music Studio', duration: '03:12', sec: 192, notes: [110.0, 123.5, 146.8, 164.8], tempoMs: 350 },
+      { title: 'DARK METAL - Inferno', artist: 'Hells Music Studio', duration: '02:48', sec: 168, notes: [73.4, 82.4, 87.3, 110.0], tempoMs: 310 },
+      { title: 'Night Vibes - Lost', artist: 'Hells Music Studio', duration: '03:34', sec: 214, notes: [130.8, 146.8, 164.8, 196.0], tempoMs: 460 }
+    ];
+
+    let currentIdx = 0;
+    let isPlaying = false;
+    let elapsed = 24;
+    let timer = null;
+    let beatTimer = null;
+    let stepIdx = 0;
+    let audioCtx = null;
+    const localAudio = new Audio();
+    let usingLocalFile = false;
+
+    const titleEl = document.getElementById('trackTitle');
+    const artistEl = document.getElementById('trackArtist');
+    const totalEl = document.getElementById('timeTotal');
+    const curEl = document.getElementById('timeCurrent');
+    const fillEl = document.getElementById('musicFill');
+    const playBtn = document.getElementById('playPauseBtn');
+    const trackBtns = document.querySelectorAll('.track-row');
+    const localInput = document.getElementById('localAudioInput');
+
+    function fmtTime(s) {
+      const val = Math.max(0, Math.floor(s || 0));
+      return `${String(Math.floor(val / 60)).padStart(2, '0')}:${String(val % 60).padStart(2, '0')}`;
+    }
+
+    function syncPlayerUI() {
+      if (usingLocalFile) {
+        const dur = localAudio.duration || 1;
+        totalEl.textContent = fmtTime(localAudio.duration || 0);
+        curEl.textContent = fmtTime(localAudio.currentTime || 0);
+        fillEl.style.width = `${Math.min(100, Math.round(((localAudio.currentTime || 0) / dur) * 100))}%`;
+        playBtn.textContent = !localAudio.paused ? '❚❚' : '▶';
+        return;
+      }
+      const t = tracks[currentIdx];
+      titleEl.textContent = t.title;
+      artistEl.textContent = t.artist;
+      totalEl.textContent = t.duration;
+      curEl.textContent = fmtTime(elapsed);
+      fillEl.style.width = `${Math.min(100, Math.round((elapsed / t.sec) * 100))}%`;
+      playBtn.textContent = isPlaying ? '❚❚' : '▶';
+      trackBtns.forEach((b, i) => b.classList.toggle('active', i === currentIdx));
+    }
+
+    function playSynthPulse(freq) {
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const sub = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        sub.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        sub.frequency.setValueAtTime(freq * 0.5, now);
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(620, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+
+        osc.connect(filter);
+        sub.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        sub.start(now);
+        osc.stop(now + 0.36);
+        sub.stop(now + 0.36);
+      } catch (_) {}
+    }
+
+    function stopSynth() {
+      if (timer) { clearInterval(timer); timer = null; }
+      if (beatTimer) { clearInterval(beatTimer); beatTimer = null; }
+      isPlaying = false;
+      syncPlayerUI();
+    }
+
+    function startSynth() {
+      usingLocalFile = false;
+      localAudio.pause();
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (_) {}
+
+      if (timer) clearInterval(timer);
+      if (beatTimer) clearInterval(beatTimer);
+      isPlaying = true;
+      stepIdx = 0;
+
+      const t = tracks[currentIdx];
+      playSynthPulse(t.notes[0]);
+      beatTimer = setInterval(() => {
+        stepIdx = (stepIdx + 1) % t.notes.length;
+        playSynthPulse(t.notes[stepIdx]);
+      }, t.tempoMs);
+
+      timer = setInterval(() => {
+        elapsed++;
+        if (elapsed >= tracks[currentIdx].sec) {
+          currentIdx = (currentIdx + 1) % tracks.length;
+          elapsed = 0;
+          startSynth();
+          return;
+        }
+        syncPlayerUI();
+      }, 1000);
+      syncPlayerUI();
+    }
+
+    localInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      stopSynth();
+      usingLocalFile = true;
+      localAudio.src = URL.createObjectURL(file);
+      titleEl.textContent = file.name.replace(/\.[^/.]+$/, '');
+      artistEl.textContent = 'Archivo Local';
+      trackBtns.forEach(b => b.classList.remove('active'));
+      localAudio.play().then(syncPlayerUI).catch(syncPlayerUI);
+    });
+    localAudio.addEventListener('timeupdate', syncPlayerUI);
+    localAudio.addEventListener('ended', syncPlayerUI);
+
+    playBtn.addEventListener('click', () => {
+      if (usingLocalFile) {
+        if (localAudio.paused) localAudio.play().then(syncPlayerUI).catch(() => {});
+        else { localAudio.pause(); syncPlayerUI(); }
+      } else {
+        isPlaying ? stopSynth() : startSynth();
+      }
+    });
+    document.getElementById('prevTrackBtn').addEventListener('click', () => {
+      usingLocalFile = false; localAudio.pause();
+      currentIdx = (currentIdx - 1 + tracks.length) % tracks.length; elapsed = 0;
+      if (isPlaying) startSynth(); else syncPlayerUI();
+    });
+    document.getElementById('nextTrackBtn').addEventListener('click', () => {
+      usingLocalFile = false; localAudio.pause();
+      currentIdx = (currentIdx + 1) % tracks.length; elapsed = 0;
+      if (isPlaying) startSynth(); else syncPlayerUI();
+    });
+    trackBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentIdx = Number(btn.dataset.idx); elapsed = 0; startSynth();
+      });
+    });
+    syncPlayerUI();
+  })();
+</script>
+</body>
+</html>
